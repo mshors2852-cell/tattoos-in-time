@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'FAQ', url: '/faq/' },
+];
+
+const faqs = [
+  {
+    q: "Do I need a consultation before getting tattooed?",
+    a: "Yes — we're a consultation-first shop. Consultations give your artist the time to develop your idea into the best possible design. We do accommodate walk-ins when possible, but booking a consult first is always the right move.",
+  },
+  {
+    q: "Is a consultation the same as my tattoo appointment?",
+    a: "No. The consultation is where we discuss your design. Once the design is right, we'll book your actual tattoo appointment separately.",
+  },
+  {
+    q: "Do you do piercings?",
+    a: "No — we do not offer piercings at this location. Tattoos are our focus.",
+  },
+  {
+    q: "Do you take walk-ins?",
+    a: "We try to accommodate walk-ins when the schedule allows, but our artists book up in advance. Call ahead before stopping in to ask if walk-in time is available.",
+  },
+  {
+    q: "How do I book a consultation?",
+    a: "Easiest way is our online booking — click any 'Book Consultation' button on this site. You can also call the shop at " + business.phone + ".",
+  },
+  {
+    q: "Do you do cover-ups?",
+    a: "Yes, cover-ups are one of our specialties. Bring photos of your existing tattoo to the consultation and we'll talk through what's possible.",
+  },
+  {
+    q: "How long does a tattoo take?",
+    a: "Depends entirely on the piece — small designs can be a single short session, while larger custom work may require multiple sessions over weeks or months. We'll give you a realistic time estimate during your consultation.",
+  },
+  {
+    q: "Where are you located?",
+    a: "153 S State Street in downtown Greenfield, Indiana. Easy to find on State Street — parking is available nearby.",
+  },
+  {
+    q: "What are your hours?",
+    a: "Sunday 1–6 PM, closed Monday and Tuesday, Wednesday and Thursday 12–8 PM, Friday and Saturday 12–9 PM. By appointment.",
+  },
+  {
+    q: "Are you hiring?",
+    a: "Yes — we're looking for a third licensed artist. If you're passionate about your craft and want to grow with an established shop, reach out at " + business.email + ".",
+  },
+];
+---
+
+<BaseLayout
+  title="FAQ"
+  description="Frequently asked questions about Tattoos In Time Studio in Greenfield, Indiana — consultations, walk-ins, cover-ups, hours, and more."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Questions &amp; Answers</span>
+      <h1>Frequently Asked<br/><span class="hero__accent">Questions</span></h1>
+      <p class="hero__tagline">
+        Everything you might want to know before booking your consultation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <div class="faq">
+        {faqs.map(faq => (
+          <details>
+            <summary>{faq.q}</summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+
+      <div class="text-center mt-xl">
+        <p style="color: var(--color-muted);">Didn't see your question? Give us a call.</p>
+        <a href={`tel:${business.phoneTel}`} class="btn btn--outline" style="margin-right: var(--space-sm);">Call {business.phone}</a>
+        <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  })} />
+</BaseLayout>

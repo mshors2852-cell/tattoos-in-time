@@ -1,0 +1,29 @@
+{
+  "artists": [
+    {
+      "slug": "amy-cheshier",
+      "name": "Amy Cheshier",
+      "role": "Owner & Lead Artist",
+      "since": 2001,
+      "education": "Fine Arts, Vincennes University",
+      "bio": "Amy has been tattooing since 2001. She studied Fine Arts at Vincennes University and completed her apprenticeship shortly after. She opened Tattoos In Time Studio with the hope of creating a space for tattoo artists to grow — and to give people artwork they'll cherish for a lifetime.",
+      "quote": "I love what I do. Getting to know people and the stories behind their artwork choices makes for a life full of enjoyment and meeting fantastic people along the way.",
+      "instagram": "https://www.instagram.com/tattoosintime/",
+      "photo": "/images/artists/amy-placeholder.jpg"
+    },
+    {
+      "slug": "trista-nichols",
+      "name": "Trista Nichols",
+      "role": "Apprentice Artist",
+      "bio": "Trista is our newest apprentice. Originally from Colorado by way of Florida — where she began her tattoo journey — Trista grew up with ink in her blood; her father is also a tattoo artist. She moved to Indiana to be closer to family and is finishing her apprenticeship at Tattoos In Time. Follow her socials to watch her grow.",
+      "instagram": "https://www.instagram.com/trista.tats",
+      "facebook": "https://www.facebook.com/trista.nichols.671154",
+      "photo": "/images/artists/trista-placeholder.jpg"
+    }
+  ],
+  "hiring": {
+    "open": true,
+    "title": "We're Hiring a Third Artist",
+    "blurb": "Tattoos In Time is looking to bring on a third licensed artist to join Amy and Trista. If you're passionate about your craft, reliable, and ready to grow with a shop that has 25 years of Hancock County roots, we'd love to talk."
+  }
+}

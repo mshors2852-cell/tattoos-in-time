@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+import artists from '../data/artists.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About', url: '/about/' },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Tattoos In Time Studio has been tattooing in Greenfield, Indiana since 2001. Founded by Amy Cheshier, a Vincennes University Fine Arts graduate, to create a space where artists grow and clients get artwork they'll cherish for a lifetime."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">About the Studio</span>
+      <h1>An Artist-Owned Shop<br/><span class="hero__accent">with 25 Years of Ink</span></h1>
+      <p class="hero__tagline">
+        Tattoos In Time was founded on the idea that a tattoo shop should be a space for artists to grow and for clients to walk away with artwork they'll cherish for a lifetime.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 780px;">
+      <h2>Our Story</h2>
+      <p>
+        Amy Cheshier has been tattooing since 2001. She studied Fine Arts at Vincennes University before completing her apprenticeship — and has spent the two decades since building a reputation in Hancock County for thoughtful, custom work.
+      </p>
+      <p>
+        She opened Tattoos In Time Studio with a simple goal: create a place where artists can grow their craft and clients can get tattoos that mean something. That philosophy still guides everything we do, from how we book consultations to how we develop each design.
+      </p>
+
+      <blockquote class="pull-quote">
+        {artists.artists[0].quote}
+        <span class="pull-quote__attr">— Amy Cheshier, Owner</span>
+      </blockquote>
+
+      <h2 class="mt-xl">How We Work</h2>
+      <p>
+        We're a consultation-first shop. Rather than rush through walk-ins, we schedule consultations so your artist can take the time to develop your idea into the best possible tattoo. That might mean a single appointment for a small piece, or multiple sessions for a large custom project.
+      </p>
+      <p>
+        We do try to accommodate walk-ins when the schedule allows — but booking a consultation first is always the best way to get the tattoo you actually want.
+      </p>
+
+      <h2 class="mt-xl">What We Don't Do</h2>
+      <p>
+        We don't offer piercings at this location. Our focus is tattooing — and doing it well.
+      </p>
+
+      <div class="text-center mt-xl">
+        <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Your Consultation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

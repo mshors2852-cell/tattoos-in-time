@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import business from '../../data/business.json';
+import artists from '../../data/artists.json';
+
+export function getStaticPaths() {
+  return artists.artists.map(artist => ({
+    params: { slug: artist.slug },
+    props: { artist },
+  }));
+}
+
+const { artist } = Astro.props;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Artists', url: '/artists/' },
+  { name: artist.name, url: `/artists/${artist.slug}/` },
+];
+---
+
+<BaseLayout
+  title={artist.name}
+  description={`${artist.name}, ${artist.role} at Tattoos In Time Studio in Greenfield, Indiana. ${artist.bio.slice(0, 120)}`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">{artist.role}</span>
+      <h1>{artist.name}</h1>
+      {artist.since && (
+        <p class="hero__tagline">Tattooing since {artist.since} · {artist.education}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+      <div class="grid-2" style="align-items: start;">
+        <div class="artist-card__photo" style="border-radius: var(--radius); border: 1px solid var(--color-border); min-height: 360px;">
+          Photo coming soon
+        </div>
+        <div>
+          <h2>About {artist.name.split(' ')[0]}</h2>
+          <p style="font-size: 1.05rem;">{artist.bio}</p>
+
+          {artist.quote && (
+            <blockquote class="pull-quote" style="text-align: left; margin-left: 0; margin-right: 0; font-size: 1.2rem;">
+              {artist.quote}
+            </blockquote>
+          )}
+
+          <h3 style="margin-top: var(--space-xl);">Follow the Work</h3>
+          <ul style="list-style: none; padding-left: 0;">
+            {artist.instagram && <li><a href={artist.instagram} target="_blank" rel="noopener">Instagram</a></li>}
+            {artist.facebook && <li><a href={artist.facebook} target="_blank" rel="noopener">Facebook</a></li>}
+          </ul>
+
+          <div style="margin-top: var(--space-xl);">
+            <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book a Consultation with {artist.name.split(' ')[0]}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

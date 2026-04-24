@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Services', url: '/services/' },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="Custom tattoos, cover-ups, and consultations at Tattoos In Time Studio in Greenfield, Indiana. Every piece starts with a conversation about your design."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">What We Do</span>
+      <h1>Tattoos Designed<br/><span class="hero__accent">with Care.</span></h1>
+      <p class="hero__tagline">
+        Every service at Tattoos In Time starts the same way — with a consultation. We don't rush tattoos, because we want you to love yours for a lifetime.
+      </p>
+      <div class="hero__ctas">
+        <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <span class="eyebrow">Custom Designs</span>
+          <h3>Original Work, Built Around You</h3>
+          <p>
+            Bring us an idea, a reference image, a rough sketch, or just a concept. We'll work with you through consultation to develop a design that's uniquely yours — not a flash piece, not a copy from the internet.
+          </p>
+          <p style="color: var(--color-muted);">
+            Ideal for: first tattoos with meaning, memorial pieces, story-driven designs, full sleeves, back pieces.
+          </p>
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--outline">Start a Consult →</a>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Cover-Ups</span>
+          <h3>Turn Old Ink Into Something New</h3>
+          <p>
+            Got a tattoo that no longer fits who you are? We specialize in cover-up work — transforming old pieces into designs you'll actually want to show off. Cover-ups take extra planning, which is why the consultation matters even more.
+          </p>
+          <p style="color: var(--color-muted);">
+            Ideal for: fading or outdated tattoos, ex's names, amateur pieces, poorly-placed designs.
+          </p>
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--outline">Discuss Your Cover-Up →</a>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Consultations</span>
+          <h3>Before Every Tattoo</h3>
+          <p>
+            We book consultations before tattoos — always. That's how your artist gets time to understand your idea and develop the best possible design. Consultations can happen in person or remotely.
+          </p>
+          <p style="color: var(--color-muted);">
+            After your consult, we'll schedule your actual tattoo appointment. Large pieces may need multiple sessions.
+          </p>
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--outline">Schedule Consultation →</a>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">Walk-Ins</span>
+          <h3>Accommodated When Possible</h3>
+          <p>
+            We do try to fit walk-ins in when the schedule allows — but our artists' calendars usually fill up in advance with consultation-based appointments. The safest bet is always to book ahead.
+          </p>
+          <p style="color: var(--color-muted);">
+            Call the shop first to ask if walk-in time is available before stopping in.
+          </p>
+          <a href={`tel:${business.phoneTel}`} class="btn btn--outline">Call the Shop →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container" style="max-width: 780px; text-align: center;">
+      <h2>A Note on Piercings</h2>
+      <p style="color: var(--color-muted); font-size: 1.1rem;">
+        We do not offer piercings at this location. Tattoos are our focus — and doing them well takes our full attention.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 780px;">
+      <h2>How a Tattoo Happens Here</h2>
+      <ol style="padding-left: 1.5rem; color: var(--color-muted); font-size: 1.05rem; line-height: 1.8;">
+        <li><strong style="color: var(--color-text);">Book a consultation.</strong> Tell us what you're thinking — an idea, a reference, a rough concept. Consultations are free.</li>
+        <li><strong style="color: var(--color-text);">We design with you.</strong> Your artist develops a custom design based on your consult. We'll share it with you before the appointment.</li>
+        <li><strong style="color: var(--color-text);">Schedule the tattoo.</strong> Once the design is right, we book your tattoo appointment — single session or multi-session depending on scale.</li>
+        <li><strong style="color: var(--color-text);">Tattoo day.</strong> You show up, we ink you up. Simple as that.</li>
+        <li><strong style="color: var(--color-text);">Aftercare &amp; touch-ups.</strong> We'll walk you through aftercare, and touch-ups are handled with your artist directly.</li>
+      </ol>
+      <div class="text-center mt-xl">
+        <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Start Your Consultation</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

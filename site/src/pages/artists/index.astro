@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import business from '../../data/business.json';
+import artists from '../../data/artists.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Artists', url: '/artists/' },
+];
+---
+
+<BaseLayout
+  title="Artists"
+  description="Meet the artists at Tattoos In Time Studio in Greenfield, Indiana. Amy Cheshier, owner and lead artist since 2001, and Trista Nichols, our newest apprentice."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Our Team</span>
+      <h1>The Artists<br/><span class="hero__accent">Behind Your Ink.</span></h1>
+      <p class="hero__tagline">
+        Tattoos In Time is a small shop by design. You'll work directly with the artist bringing your tattoo to life — not an assistant, not a production line.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        {artists.artists.map(artist => (
+          <a href={`/artists/${artist.slug}/`} class="artist-card" style="text-decoration: none;">
+            <div class="artist-card__photo">Photo coming soon</div>
+            <div class="artist-card__body">
+              <div class="artist-card__role">{artist.role}</div>
+              <h3 class="artist-card__name">{artist.name}</h3>
+              <p style="color: var(--color-muted);">{artist.bio}</p>
+              <span class="btn btn--outline" style="margin-top: var(--space-md);">View Full Profile</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {artists.hiring.open && (
+    <section class="section section--alt" id="hiring">
+      <div class="container" style="max-width: 780px;">
+        <div class="info-block" style="border-left: 3px solid var(--color-accent);">
+          <span class="eyebrow">Now Hiring</span>
+          <h2 style="margin-top: var(--space-xs);">{artists.hiring.title}</h2>
+          <p>{artists.hiring.blurb}</p>
+          <p>
+            Interested? Reach out — email <a href={`mailto:${business.email}`}>{business.email}</a> or call <a href={`tel:${business.phoneTel}`}>{business.phone}</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

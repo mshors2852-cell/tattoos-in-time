@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+}
+
+const { title, description, canonical, ogImage } = Astro.props;
+const siteUrl = 'https://tattoos-in-time.pages.dev';
+const fullTitle = title === 'Home'
+  ? 'Tattoos In Time Studio | Custom Tattoos & Cover-Ups | Greenfield, IN'
+  : `${title} | Tattoos In Time Studio`;
+const canonicalUrl = canonical || new URL(Astro.url.pathname, siteUrl).href;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content="Tattoos In Time Studio" />
+{ogImage && <meta property="og:image" content={`${siteUrl}${ogImage}`} />}
+
+<meta name="geo.region" content="US-IN" />
+<meta name="geo.placename" content="Greenfield, Indiana" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />

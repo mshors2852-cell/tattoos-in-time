@@ -1,0 +1,63 @@
+---
+import business from '../data/business.json';
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/artists/', label: 'Artists' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/services/', label: 'Services' },
+  { href: '/visit/', label: 'Visit' },
+  { href: '/faq/', label: 'FAQ' },
+];
+---
+
+<header class="header">
+  <div class="header__inner">
+    <a href="/" class="header__brand">
+      <span class="header__brand-name">Tattoos In Time</span>
+      <span class="header__brand-sub">Studio · Greenfield, IN</span>
+    </a>
+
+    <a href={business.bookingUrl} target="_blank" rel="noopener" class="header__book-link">
+      Book Consultation
+    </a>
+
+    <nav class="header__nav" id="nav" aria-label="Main navigation">
+      {navLinks.map(link => (
+        <a
+          href={link.href}
+          aria-current={currentPath === link.href ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary" style="margin-top: var(--space-sm);">
+        Book Consultation
+      </a>
+    </nav>
+
+    <button
+      class="header__toggle"
+      id="nav-toggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="nav"
+    >
+      &#9776;
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.innerHTML = open ? '&#10005;' : '&#9776;';
+    });
+  }
+</script>

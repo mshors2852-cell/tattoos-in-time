@@ -1,0 +1,39 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEOHead from '../components/SEOHead.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import business from '../data/business.json';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  breadcrumbs?: { name: string; url: string }[];
+}
+
+const { title, description, canonical, ogImage, breadcrumbs } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <SEOHead title={title} description={description} canonical={canonical} ogImage={ogImage} />
+  <SchemaMarkup breadcrumbs={breadcrumbs} />
+</head>
+<body>
+  <a href="#main" class="sr-only">Skip to main content</a>
+  <Header />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer />
+
+  <div class="sticky-cta">
+    <a href={`tel:${business.phoneTel}`}>&#9742; Call</a>
+    <a href={business.bookingUrl} target="_blank" rel="noopener">Book Consultation</a>
+  </div>
+</body>
+</html>

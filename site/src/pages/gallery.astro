@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Gallery', url: '/gallery/' },
+];
+
+const placeholders = [
+  { ratio: '3 / 4', label: 'Custom piece' },
+  { ratio: '4 / 5', label: 'Black &amp; grey' },
+  { ratio: '1 / 1', label: 'Traditional' },
+  { ratio: '3 / 4', label: 'Color realism' },
+  { ratio: '4 / 5', label: 'Cover-up' },
+  { ratio: '1 / 1', label: 'Fine line' },
+  { ratio: '3 / 4', label: 'Memorial' },
+  { ratio: '4 / 5', label: 'Sleeve detail' },
+  { ratio: '1 / 1', label: 'Custom design' },
+  { ratio: '3 / 4', label: 'Floral' },
+  { ratio: '4 / 5', label: 'Portrait' },
+  { ratio: '1 / 1', label: 'Lettering' },
+];
+---
+
+<BaseLayout
+  title="Gallery"
+  description="Tattoo portfolio from Tattoos In Time Studio in Greenfield, Indiana. Custom designs, cover-ups, black & grey, color, and fine line work by Amy Cheshier and Trista Nichols."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Portfolio</span>
+      <h1>The Work<br/><span class="hero__accent">Speaks for Itself.</span></h1>
+      <p class="hero__tagline">
+        A look at recent tattoos from Amy, Trista, and guest work. Every piece here started with a consultation and ended with a story.
+      </p>
+      <div class="hero__ctas">
+        <a href={business.social.instagram} target="_blank" rel="noopener" class="btn btn--outline">See More on Instagram</a>
+        <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-note">
+        <strong>Demo placeholder gallery.</strong> Final gallery will feature real work from Amy, Trista, and archived pieces — sourced directly from the shop and clearly credited.
+      </div>
+
+      <div class="masonry">
+        {placeholders.map(p => (
+          <figure class="masonry__item">
+            <div class="gallery-placeholder" style={`--ratio: ${p.ratio};`}>◇</div>
+          </figure>
+        ))}
+      </div>
+
+      <div class="text-center mt-xl">
+        <p style="color: var(--color-muted);">Follow the shop on social for the latest work as it comes out of the studio.</p>
+        <div style="display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap; margin-top: var(--space-md);">
+          <a href={business.social.instagram} target="_blank" rel="noopener" class="btn btn--outline">Instagram</a>
+          <a href={business.social.facebook} target="_blank" rel="noopener" class="btn btn--outline">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

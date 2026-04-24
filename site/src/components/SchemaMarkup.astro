@@ -1,0 +1,65 @@
+---
+interface Props {
+  breadcrumbs?: { name: string; url: string }[];
+}
+
+const { breadcrumbs } = Astro.props;
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "TattooParlor",
+  "name": "Tattoos In Time Studio",
+  "description": "Custom tattoo studio in Greenfield, Indiana with 25+ years of experience. Specializing in custom designs and cover-ups. Consultation-based booking.",
+  "url": "https://tattoos-in-time.pages.dev",
+  "telephone": "(317) 318-9414",
+  "email": "tattoosintime@yahoo.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "153 S State Street",
+    "addressLocality": "Greenfield",
+    "addressRegion": "IN",
+    "postalCode": "46140",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.78790,
+    "longitude": -85.76947
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday"], "opens": "12:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "21:00" }
+  ],
+  "areaServed": [
+    "Greenfield, IN",
+    "New Palestine, IN",
+    "Indianapolis, IN",
+    "McCordsville, IN",
+    "Fortville, IN",
+    "Hancock County, IN"
+  ],
+  "priceRange": "$$",
+  "paymentAccepted": "Cash, Credit Card",
+  "sameAs": [
+    "https://www.facebook.com/tattoosintime/",
+    "https://www.instagram.com/tattoosintime/"
+  ]
+};
+
+const breadcrumbSchema = breadcrumbs ? {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": breadcrumbs.map((item, i) => ({
+    "@type": "ListItem",
+    "position": i + 1,
+    "name": item.name,
+    "item": `https://tattoos-in-time.pages.dev${item.url}`
+  }))
+} : null;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+{breadcrumbSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+)}

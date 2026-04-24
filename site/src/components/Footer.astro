@@ -1,0 +1,64 @@
+---
+import business from '../data/business.json';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <h4>Tattoos In Time Studio</h4>
+        <p>Custom tattoos, cover-ups, and 25 years of Hancock County ink history.</p>
+        <p style="margin-top: var(--space-md);">
+          <a href={`tel:${business.phoneTel}`} style="font-weight: 600; font-size: 1.1rem;">
+            {business.phone}
+          </a>
+        </p>
+        <p style="margin-top: var(--space-sm);">
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">
+            Book a Consultation
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/artists/">Our Artists</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/visit/">Visit Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Visit Us</h4>
+        <ul>
+          <li>{business.address.street}</li>
+          <li>{business.address.city}, {business.address.state[0]}{business.address.state[1]} {business.address.zip}</li>
+          <li style="margin-top: var(--space-sm);">Sun: 1 PM – 6 PM</li>
+          <li>Mon & Tue: Closed</li>
+          <li>Wed & Thu: 12 PM – 8 PM</li>
+          <li>Fri & Sat: 12 PM – 9 PM</li>
+        </ul>
+        <p style="margin-top: var(--space-md);">
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </p>
+        <p style="margin-top: var(--space-sm);">
+          <a href={business.social.facebook} target="_blank" rel="noopener">Facebook</a>
+          &nbsp;·&nbsp;
+          <a href={business.social.instagram} target="_blank" rel="noopener">Instagram</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {year} Tattoos In Time Studio. All rights reserved.</p>
+      <p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--color-muted);">
+        Find us on <a href="https://greenfieldtownguide.com/directory/beauty/tattoos-in-time-studio/" target="_blank" rel="noopener" style="color: var(--color-muted); text-decoration: underline;">Greenfield Guide</a>
+        &nbsp;|&nbsp; Website by <a href="https://mshorestech.com" target="_blank" rel="noopener" style="color: var(--color-muted); text-decoration: underline;">M. Shores Tech</a>
+      </p>
+    </div>
+  </div>
+</footer>

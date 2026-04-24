@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+import artists from '../data/artists.json';
+---
+
+<BaseLayout
+  title="Home"
+  description="Tattoos In Time Studio in Greenfield, Indiana. Custom tattoos and cover-ups by artists with 25 years of experience. Consultation-based booking. Call (317) 318-9414."
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Since 2001 · Greenfield, Indiana</span>
+      <h1>Custom Tattoos,<br /><span class="hero__accent">Done in Time.</span></h1>
+      <p class="hero__tagline">
+        25 years of original designs, cover-ups, and custom work from an artist-owned shop in downtown Greenfield. Consultation-first, because your tattoo deserves it.
+      </p>
+      <div class="hero__ctas">
+        <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary">Book Consultation</a>
+        <a href="/gallery/" class="btn btn--outline">See the Work</a>
+      </div>
+      <div class="hero__phone">
+        <a href={`tel:${business.phoneTel}`}>{business.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: var(--space-xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-border);">
+    <div class="container">
+      <div style="display:flex; flex-wrap:wrap; gap:var(--space-xl); justify-content:space-around; text-align:center;">
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.4rem; color: var(--color-accent); font-weight:700; line-height:1;">25<span style="font-size:1.2rem;">+</span></div>
+          <div style="letter-spacing:0.1em; text-transform:uppercase; font-size:0.8rem; color: var(--color-muted); margin-top:0.3rem;">Years Tattooing</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.4rem; color: var(--color-accent); font-weight:700; line-height:1;">{business.google.rating}<span style="font-size:1.2rem;">★</span></div>
+          <div style="letter-spacing:0.1em; text-transform:uppercase; font-size:0.8rem; color: var(--color-muted); margin-top:0.3rem;">{business.google.reviewCount} Google Reviews</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.4rem; color: var(--color-accent); font-weight:700; line-height:1;">2</div>
+          <div style="letter-spacing:0.1em; text-transform:uppercase; font-size:0.8rem; color: var(--color-muted); margin-top:0.3rem;">Artists &amp; Hiring</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-display); font-size: 2.4rem; color: var(--color-accent); font-weight:700; line-height:1;">1:1</div>
+          <div style="letter-spacing:0.1em; text-transform:uppercase; font-size:0.8rem; color: var(--color-muted); margin-top:0.3rem;">Consult-First Process</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__heading">
+        <span class="eyebrow">What We Do</span>
+        <h2>Work That Lasts a Lifetime</h2>
+        <p>Every tattoo starts with a conversation. We take the time to design with you, not for you — so the final piece is exactly yours.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Custom Designs</h3>
+          <p>Bring us an idea, a reference, or just a feeling. We'll develop a one-of-a-kind design built around your story.</p>
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--outline">Start a Consult →</a>
+        </div>
+        <div class="card">
+          <h3>Cover-Ups</h3>
+          <p>Old ink that no longer fits? We specialize in transforming cover-up work into pieces you'll actually want to show off.</p>
+          <a href="/services/" class="btn btn--outline">How Cover-Ups Work →</a>
+        </div>
+        <div class="card">
+          <h3>Consultations</h3>
+          <p>We book consultations before tattoos. It's how we make sure your piece is designed with care — not rushed through a walk-in slot.</p>
+          <a href="/faq/" class="btn btn--outline">Learn the Process →</a>
+        </div>
+      </div>
+      <p class="text-center mt-xl" style="color: var(--color-muted); font-size: 0.95rem;">
+        <strong style="color: var(--color-text);">Note:</strong> We do not offer piercings at this location.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <blockquote class="pull-quote">
+        {artists.artists[0].quote}
+        <span class="pull-quote__attr">— Amy Cheshier, Owner</span>
+      </blockquote>
+      <div class="text-center">
+        <a href="/artists/amy-cheshier/" class="btn btn--outline">Meet Amy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__heading">
+        <span class="eyebrow">The Team</span>
+        <h2>Artists at Tattoos In Time</h2>
+        <p>A small shop by design — you'll work directly with the artist bringing your tattoo to life.</p>
+      </div>
+      <div class="grid-2">
+        {artists.artists.map(artist => (
+          <a href={`/artists/${artist.slug}/`} class="artist-card" style="text-decoration: none;">
+            <div class="artist-card__photo">Photo coming soon</div>
+            <div class="artist-card__body">
+              <div class="artist-card__role">{artist.role}</div>
+              <h3 class="artist-card__name">{artist.name}</h3>
+              <p style="color: var(--color-muted);">{artist.bio.slice(0, 160)}…</p>
+              <span class="btn btn--outline" style="margin-top: var(--space-md);">View Profile</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="text-center mt-xl">
+        <p style="color: var(--color-muted);">
+          Hiring a third artist —&nbsp;
+          <a href="/artists/#hiring" style="color: var(--color-accent);">see details</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__heading">
+        <span class="eyebrow">Visit Us</span>
+        <h2>Downtown Greenfield</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-block">
+          <h3>Address</h3>
+          <p style="color: var(--color-text); font-size: 1.1rem;">{business.address.street}<br/>{business.address.city}, IN {business.address.zip}</p>
+          <a href="https://maps.google.com/?q=153+S+State+Street+Greenfield+IN+46140" target="_blank" rel="noopener" class="btn btn--outline">Get Directions</a>
+        </div>
+        <div class="info-block">
+          <h3>Hours</h3>
+          <ul>
+            <li>Sunday <strong style="float:right;">1 PM – 6 PM</strong></li>
+            <li>Mon &amp; Tue <strong style="float:right;">Closed</strong></li>
+            <li>Wed &amp; Thu <strong style="float:right;">12 PM – 8 PM</strong></li>
+            <li>Fri &amp; Sat <strong style="float:right;">12 PM – 9 PM</strong></li>
+          </ul>
+          <p style="font-size: 0.85rem; color: var(--color-muted); margin-top: var(--space-md);">{business.hoursNote}</p>
+        </div>
+        <div class="info-block">
+          <h3>Contact</h3>
+          <ul>
+            <li><strong>Phone:</strong> <a href={`tel:${business.phoneTel}`}>{business.phone}</a></li>
+            <li><strong>Email:</strong> <a href={`mailto:${business.email}`}>{business.email}</a></li>
+            <li><strong>Facebook:</strong> <a href={business.social.facebook} target="_blank" rel="noopener">@tattoosintime</a></li>
+            <li><strong>Instagram:</strong> <a href={business.social.instagram} target="_blank" rel="noopener">@tattoosintime</a></li>
+          </ul>
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary" style="margin-top: var(--space-md);">Book Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

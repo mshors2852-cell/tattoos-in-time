@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import business from '../data/business.json';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Visit', url: '/visit/' },
+];
+---
+
+<BaseLayout
+  title="Visit"
+  description="Tattoos In Time Studio is at 153 S State Street in downtown Greenfield, Indiana. Open Wed–Sat and Sunday afternoons. Call (317) 318-9414 or book online."
+  breadcrumbs={breadcrumbs}
+>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Visit the Shop</span>
+      <h1>Downtown Greenfield,<br/><span class="hero__accent">on State Street.</span></h1>
+      <p class="hero__tagline">
+        Drop in, book online, or give us a call — whichever is easiest. We'll help you take the next step on your tattoo.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-block">
+          <h3>Address</h3>
+          <p style="color: var(--color-text); font-size: 1.1rem;">
+            {business.address.street}<br/>
+            {business.address.city}, IN {business.address.zip}
+          </p>
+          <a href="https://maps.google.com/?q=153+S+State+Street+Greenfield+IN+46140" target="_blank" rel="noopener" class="btn btn--outline">Get Directions</a>
+        </div>
+
+        <div class="info-block">
+          <h3>Hours</h3>
+          <ul>
+            <li>Sunday <strong style="float:right;">1 PM – 6 PM</strong></li>
+            <li>Monday <strong style="float:right;">Closed</strong></li>
+            <li>Tuesday <strong style="float:right;">Closed</strong></li>
+            <li>Wednesday <strong style="float:right;">12 PM – 8 PM</strong></li>
+            <li>Thursday <strong style="float:right;">12 PM – 8 PM</strong></li>
+            <li>Friday <strong style="float:right;">12 PM – 9 PM</strong></li>
+            <li>Saturday <strong style="float:right;">12 PM – 9 PM</strong></li>
+          </ul>
+          <p style="font-size: 0.85rem; color: var(--color-muted); margin-top: var(--space-md);">{business.hoursNote}</p>
+        </div>
+
+        <div class="info-block">
+          <h3>Get in Touch</h3>
+          <ul>
+            <li><strong>Phone:</strong> <a href={`tel:${business.phoneTel}`}>{business.phone}</a></li>
+            <li><strong>Email:</strong> <a href={`mailto:${business.email}`}>{business.email}</a></li>
+          </ul>
+          <p style="margin-top: var(--space-md);">
+            <strong>Follow the work:</strong><br/>
+            <a href={business.social.facebook} target="_blank" rel="noopener">Facebook</a>
+            &nbsp;·&nbsp;
+            <a href={business.social.instagram} target="_blank" rel="noopener">Instagram</a>
+          </p>
+          <a href={business.bookingUrl} target="_blank" rel="noopener" class="btn btn--primary" style="margin-top: var(--space-md);">Book Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section__heading">
+        <h2>Find Us on the Map</h2>
+      </div>
+      <div style="aspect-ratio: 16/9; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden;">
+        <iframe
+          title="Tattoos In Time Studio map"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=153%20S%20State%20St%20Greenfield%20IN%2046140&t=&z=15&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

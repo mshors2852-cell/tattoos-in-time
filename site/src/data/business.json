@@ -1,0 +1,43 @@
+{
+  "name": "Tattoos In Time Studio",
+  "tagline": "Custom tattoos, 25 years of experience — Greenfield, Indiana",
+  "phone": "(317) 318-9414",
+  "phoneTel": "+13173189414",
+  "email": "tattoosintime@yahoo.com",
+  "bookingUrl": "https://bookedin.com/book/tattoos-in-time-studio/services",
+  "address": {
+    "street": "153 S State Street",
+    "city": "Greenfield",
+    "state": "Indiana",
+    "zip": "46140"
+  },
+  "hours": {
+    "sunday": "1:00 PM – 6:00 PM",
+    "monday": "Closed",
+    "tuesday": "Closed",
+    "wednesday": "12:00 PM – 8:00 PM",
+    "thursday": "12:00 PM – 8:00 PM",
+    "friday": "12:00 PM – 9:00 PM",
+    "saturday": "12:00 PM – 9:00 PM"
+  },
+  "hoursNote": "By appointment. Walk-ins accommodated when available — consultations always preferred.",
+  "serviceArea": [
+    "Greenfield",
+    "New Palestine",
+    "Indianapolis",
+    "Hancock County",
+    "McCordsville",
+    "Fortville",
+    "Shelbyville",
+    "Central Indiana"
+  ],
+  "social": {
+    "facebook": "https://www.facebook.com/tattoosintime/",
+    "instagram": "https://www.instagram.com/tattoosintime/"
+  },
+  "google": {
+    "rating": 4.7,
+    "reviewCount": 147,
+    "url": "https://www.google.com/search?q=Tattoos+In+Time+Studio+Greenfield"
+  }
+}
